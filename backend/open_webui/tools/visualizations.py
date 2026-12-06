@@ -35,9 +35,7 @@ Wrap each canvas in .chart-container; use responsive:true, maintainAspectRatio:f
 Buttons, inputs, tables, and details have built-in styling. Use CSS variables
 --owui-background, --owui-surface, --owui-text, --owui-muted, --owui-border,
 --owui-accent. Include accessible labels and responsive layouts; avoid vh heights.
-window.openwebui.context supplies theme, language, direction, reducedMotion.
-Listen for openwebui:contextchange for custom canvas theme updates.
-await openwebui.sendMessage(text) requests a user-confirmed follow-up and returns
+
 {sent:boolean}. Never assume access to chat history, credentials, or storage."""
 
 

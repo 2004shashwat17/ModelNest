@@ -264,7 +264,7 @@
 	{#if $config?.features.enable_community_sharing && message?.model}
 		<div class="mt-3 pt-3 border-t border-base-100/30 dark:border-base-850/30">
 			<a
-				href={`https://openwebui.com/models?q=${encodeURIComponent(message.model)}`}
+				href={`https://DD.com/models?q=${encodeURIComponent(message.model)}`}
 				target="_blank"
 				class="flex cursor-pointer items-center justify-between hover:bg-base-50 dark:hover:bg-base-850 w-full px-3 py-2 rounded-xl transition"
 			>

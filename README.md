@@ -1,134 +1,128 @@
-<h2>Open WebUI</h2>
+# ModelNest
 
-<p>Open WebUI is <a href="https://docs.openwebui.com/"><strong>a home for AI</strong></a>: an extensible, easy-to-use, self-hosted platform built to run entirely offline. Connect local models through Ollama, use OpenAI-compatible APIs for local and cloud models, or add agents through <a href="https://docs.openwebui.com/features/open-terminal/agents">Agent Client Protocol (ACP)</a>.</p>
+ModelNest is a self-hosted web application for working with language models through a unified, browser-based interface. 
 
-[English](README.md) |
-[简体中文](README.zh.md) |
-[繁體中文](README.zht.md) |
-[한국어](README.ko.md) |
-[Deutsch](README.de.md) |
-[Español](README.es.md) |
-[Français](README.fr.md) |
-[Italiano](README.it.md) |
-[Dansk](README.da.md) |
-[日本語](README.ja.md) |
-[Polski](README.pl.md) |
-[Русский](README.ru.md) |
-[Bosanski](README.bs.md) |
-[العربية](README.ar.md) |
-[Norsk](README.no.md) |
-[Português (Brasil)](README.br.md) |
-[ไทย](README.th.md) |
-[Türkçe](README.tr.md) |
-[Українська](README.uk.md) |
-[বাংলা](README.bn.md) |
-[Ελληνικά](README.gr.md) |
-[Tiếng Việt](README.vi.md)
+Repository: [github.com/2004shashwat17/ModelNest](https://github.com/2004shashwat17/ModelNest)
 
-[![Open WebUI Demo](https://cdn.openwebui.com/open-webui-demo.gif)](https://docs.openwebui.com/)
+Translations: [العربية](README.ar.md) · [বাংলা](README.bn.md) · [Português (Brasil)](README.br.md) · [Bosanski](README.bs.md) · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Ελληνικά](README.gr.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Norsk](README.no.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [ไทย](README.th.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [繁體中文](README.zht.md)
 
-![GitHub stars](https://img.shields.io/github/stars/open-webui/open-webui?style=social)
-![GitHub forks](https://img.shields.io/github/forks/open-webui/open-webui?style=social)
-![GitHub watchers](https://img.shields.io/github/watchers/open-webui/open-webui?style=social)
-![GitHub repo size](https://img.shields.io/github/repo-size/open-webui/open-webui)
-![GitHub language count](https://img.shields.io/github/languages/count/open-webui/open-webui)
-![GitHub top language](https://img.shields.io/github/languages/top/open-webui/open-webui)
-![GitHub last commit](https://img.shields.io/github/last-commit/open-webui/open-webui?color=red)
-[![Discord](https://img.shields.io/badge/Discord-Open_WebUI-blue?logo=discord&logoColor=white)](https://discord.gg/5rJgQTnV4s)
-[![](https://img.shields.io/static/v1?label=Sponsor&message=Support&logo=GitHub&color=%23fe8e86)](https://github.com/sponsors/open-webui)
+## Overview
 
-[Explore Open WebUI →](https://docs.openwebui.com/)
+ModelNest brings model connections, conversations, knowledge retrieval, and administration together in one web application. Run it with the included Ollama service or connect compatible model APIs. Application data is stored in a persistent data directory or container volume.
 
-### Installation
+## Key Features
 
-#### Python
+The following capabilities are implemented in this repository:
 
-```bash
-# With uv installed (macOS/Linux)
-DATA_DIR=~/.open-webui uvx --python 3.12 open-webui@latest serve
+- Chat with models connected through Ollama and OpenAI-compatible APIs.
+- Configure model connections and manage conversations.
+- Create knowledge collections and retrieve relevant content for conversations.
+- Upload and process documents for knowledge retrieval.
+- Extend workflows with prompts, tools, functions, and integrations.
+- Manage users, authentication, and application settings.
 
-# Or install and run with pip (Python 3.12)
-pip install open-webui
-open-webui serve
-```
+Available integrations and behavior depend on the configured services and application settings.
 
-Then open [http://localhost:8080](http://localhost:8080).
+## Architecture
 
-#### Docker
+- **Frontend:** SvelteKit application, built with Vite and served as static frontend assets by the backend.
+- **Backend:** Python application built on FastAPI, with API routers under `backend/open_webui/routers/`.
+- **Persistence:** SQLAlchemy models and Alembic migrations; uploaded files and other runtime data are stored under the backend data directory.
+- **Model services:** Provider integrations, including Ollama and OpenAI-compatible APIs, are implemented in the backend.
+- **Supporting components:** Rust encryption code is located in `crypto/encryption/`; scripts and build utilities are in `scripts/`.
+
+## Technology Stack
+
+- Python 3.11 or 3.12, FastAPI, Uvicorn, SQLAlchemy, and Alembic.
+- Svelte 5, SvelteKit, TypeScript, Vite, and Tailwind CSS.
+- Node.js 18.13 through 22.x and npm for frontend development and builds.
+- Docker and Docker Compose for containerized setup.
+- Rust for the encryption component.
+
+## Installation and Setup
+
+### Docker Compose
+
+Install Docker Engine with the Compose plugin, then run from the repository root:
 
 ```bash
-docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway -v open-webui:/app/backend/data --name open-webui --restart always ghcr.io/open-webui/open-webui:main
+docker compose up -d --build
 ```
 
-Then open [http://localhost:3000](http://localhost:3000).
+The Compose configuration builds the application from this checkout and starts the included Ollama service. Open [http://localhost:3000](http://localhost:3000).
 
-| Image tag | Includes                                                                                 |
-| --------- | ---------------------------------------------------------------------------------------- |
-| `:main`   | Standard image with local AI dependencies                                                |
-| `:slim`   | Lightweight image using external services for embeddings, document extraction, and voice |
-| `:cuda`   | Open WebUI with CUDA acceleration                                                        |
-| `:ollama` | Open WebUI bundled with Ollama                                                           |
-| `:dev`    | Latest development build                                                                 |
+To stop the services:
 
-Add these options to `docker run` before the image name as needed:
+```bash
+docker compose down
+```
 
-| Option                                               | Purpose                                                                                  |
-| ---------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `-e OLLAMA_BASE_URL=http://your-ollama-server:11434` | Connect to Ollama on another server                                                      |
-| `-e OPENAI_API_KEY=your_secret_key`                  | Set your OpenAI API key                                                                  |
-| `-e HF_HUB_OFFLINE=1`                                | Disable Hugging Face model downloads for offline use                                     |
-| `--gpus all`                                         | Enable Nvidia GPU access for `:cuda` or `:ollama`; requires the Nvidia Container Toolkit |
+### Local development prerequisites
 
-See the [Docker installation guide](https://docs.openwebui.com/getting-started/quick-start/) for setup instructions and configuration options.
+- Python 3.11 or 3.12.
+- Node.js 18.13 through 22.x and npm.
+- `uv` for Python dependency management.
+- Rust toolchain for work on the encryption component.
 
-#### Desktop App
+## Environment Configuration
 
-[Download the native desktop app](https://github.com/open-webui/desktop) for macOS, Windows, and Linux.
+Docker Compose maps the application to host port `3000` by default. Set `OPEN_WEBUI_PORT` in the shell or Compose `.env` file to select a different host port:
 
-[Read the docs →](https://docs.openwebui.com/getting-started/)
+```dotenv
+OPEN_WEBUI_PORT=3000
+```
 
-### Ecosystem
+The Compose service connects to its bundled Ollama container at `http://ollama:11434`. To use another model provider, configure the corresponding provider settings and credentials in the application. For deployments, pass a persistent `WEBUI_SECRET_KEY` through the container environment and keep credentials out of version control. The supplied Compose file leaves this value empty so the application can generate its secret.
 
-- [Open Terminal](https://github.com/open-webui/open-terminal) / [Terminals (Enterprise)](https://github.com/open-webui/terminals): The action layer that turns Open WebUI into a full agent harness, with enterprise orchestration for per-user workspaces.
-- [Knowledge Base Sync (oikb)](https://github.com/open-webui/oikb): Mirror folders, repos, buckets, and wikis into Open WebUI Knowledge Bases with incremental sync.
-- [Open WebUI Computer](https://github.com/open-webui/computer): Your computer in any browser: files, editor, terminal, git, and optional AI agents, running on your real machine.
+The backend reads additional configuration from environment variables. Refer to [`backend/open_webui/config.py`](backend/open_webui/config.py) for the available settings and defaults.
 
-See the [ecosystem documentation](https://docs.openwebui.com/ecosystem/) for details.
+## Running Locally
 
-### Troubleshooting and Updates
+Install the JavaScript and Python dependencies from the repository root:
 
-See the [troubleshooting guide](https://docs.openwebui.com/troubleshooting/) for connection issues and the [updating guide](https://docs.openwebui.com/getting-started/updating) to update your installation.
+```bash
+npm ci
+uv sync --locked
+```
 
-### Documentation
+Start the backend in one terminal:
 
-See the [docs](https://docs.openwebui.com/) for configuration and usage, and the [roadmap](https://docs.openwebui.com/roadmap/) for planned work.
+```bash
+source .venv/bin/activate
+cd backend
+./dev.sh
+```
 
-For Docker Compose, Kubernetes, and other setups, see the [installation docs](https://docs.openwebui.com/getting-started/).
+Start the frontend development server in another terminal from the repository root:
 
-### Support
+```bash
+npm run dev
+```
 
-[Open an issue](https://github.com/open-webui/open-webui/issues) or [start a discussion](https://github.com/open-webui/open-webui/discussions).
+The frontend is served by Vite (normally at [http://localhost:5173](http://localhost:5173)); the backend listens on port `8080` by default. The development script configures frontend-to-backend CORS for these local origins.
 
-Find us on [Reddit](https://www.reddit.com/r/OpenWebUI/), [X](https://x.com/OpenWebUI), and [Discord](https://discord.gg/5rJgQTnV4s).
+## Development Guide
 
-### Security
+- `npm run check` runs Svelte and TypeScript checks.
+- `npm run test:frontend` runs frontend tests.
+- `npm run lint` runs the configured frontend, type, and backend lint tasks.
+- `npm run build` builds the frontend and runs the required asset preparation steps.
+- `npm run format:backend` formats Python code.
 
-Report vulnerabilities privately through [GitHub security advisories](https://github.com/open-webui/open-webui/security). Security reports are accepted only through GitHub.
+See the scripts in [`package.json`](package.json), Python project configuration in [`pyproject.toml`](pyproject.toml), and the backend development launcher at [`backend/dev.sh`](backend/dev.sh) for details.
 
-### Star History
+## Project Structure
 
-<a href="https://star-history.com/#open-webui/open-webui&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=open-webui/open-webui&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=open-webui/open-webui&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=open-webui/open-webui&type=Date" />
-  </picture>
-</a>
+```text
+backend/
+  open_webui/       FastAPI application, APIs, models, migrations, and runtime assets
+crypto/
+  encryption/       Rust encryption component
+docs/               Project documentation
+scripts/            Build, encryption, and localization utilities
+src/                SvelteKit frontend
+static/             Frontend static assets
+test/               Tests and test fixtures
+```
 
-#### License
 
-Includes code under the Open WebUI License, which requires preserving the Open WebUI branding, and prior contributions under their original licenses. See [LICENSE](./LICENSE) and [LICENSE_HISTORY](./LICENSE_HISTORY) for terms and history.
-
-[Enterprise](https://docs.openwebui.com/enterprise) · [Careers](https://careers.openwebui.com/) · [Sponsor](https://github.com/sponsors/open-webui)
-
-Created by [Timothy Jaeryang Baek](https://github.com/tjbck).

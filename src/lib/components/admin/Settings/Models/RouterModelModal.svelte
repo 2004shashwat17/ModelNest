@@ -50,9 +50,7 @@
 		}
 	};
 
-	// LICENSE covers this Open WebUI fallback logo.
-	// Do not alter, remove, obscure, or replace it except as LICENSE permits:
-	// https://docs.openwebui.com/license.
+	
 	let profileImageUrl = `${WEBUI_BASE_URL}/favicon.png`;
 	let description = '';
 
@@ -170,9 +168,7 @@
 
 		name = '';
 		id = '';
-		// LICENSE covers this Open WebUI fallback logo.
-		// Do not alter, remove, obscure, or replace it except as LICENSE permits:
-		// https://docs.openwebui.com/license.
+		
 		profileImageUrl = `${WEBUI_BASE_URL}/favicon.png`;
 		description = '';
 		initRoutes();
@@ -338,9 +334,7 @@
 									}
 								}}
 							/>
-							<!-- LICENSE covers this Open WebUI fallback logo.
-							Do not alter, remove, obscure, or replace it except as LICENSE permits:
-							https://docs.openwebui.com/license. -->
+							
 							<div class="group relative size-12 shrink-0">
 								<button
 									class="group relative flex size-full items-center overflow-hidden rounded-xl {profileImageUrl !==

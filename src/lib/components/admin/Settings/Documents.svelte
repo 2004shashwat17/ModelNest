@@ -847,7 +847,7 @@
 								<div>
 									{$i18n.t('Example')}:
 									<code class="text-base-700 dark:text-base-300"
-										>{'{"X-OpenWebUI-File-Id": "{{FILE_ID}}"}'}</code
+										>{'{"X - UI-File-Id": "{{FILE_ID}}"}'}</code
 									>
 								</div>
 								<div>

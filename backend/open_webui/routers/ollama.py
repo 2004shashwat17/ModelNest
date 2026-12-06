@@ -53,7 +53,7 @@ log = logging.getLogger(__name__)
 # Headers that become stale after aiohttp auto-decompresses the upstream
 # response body.  Forwarding them verbatim causes desktop / programmatic
 # clients to attempt decompression of an already-decoded payload, resulting
-# in ZlibError.  See https://github.com/aio-libs/aiohttp/issues/4462.
+# in ZlibError.  See https://github.com/2004shashwat17/ModelNest.
 # Also drop server and date: uvicorn adds its own and forwarding both duplicates them.
 _STRIP_PROXY_HEADERS = frozenset({'content-encoding', 'content-length', 'transfer-encoding', 'server', 'date'})
 _MODEL_LIST_TIMEOUT = aiohttp.ClientTimeout(total=AIOHTTP_CLIENT_TIMEOUT_MODEL_LIST)

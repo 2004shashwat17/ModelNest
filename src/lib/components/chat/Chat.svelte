@@ -365,8 +365,7 @@
 				?.background_image_url ||
 			atSelectedModel?.info?.meta?.background_image_url ||
 			($models ?? []).find((model) => model.id === selectedModels[selectedModelIdx])?.info?.meta
-				?.background_image_url ||
-			($settings?.backgroundImageUrl ?? $config?.license_metadata?.background_image_url);
+				?.background_image_url;
 
 	let atSelectedModel: Model | undefined;
 	let selectedModelIds: string[] = [];

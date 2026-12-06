@@ -395,10 +395,10 @@ async def upload_file_handler(
         name = filename
         filename = f'{id}_{filename}'
         tags = {
-            'OpenWebUI-User-Email': user.email,
-            'OpenWebUI-User-Id': user.id,
-            'OpenWebUI-User-Name': user.name,
-            'OpenWebUI-File-Id': id,
+            'hUI-User-Email': user.email,
+            'hUI-User-Id': user.id,
+            'hUI-User-Name': user.name,
+            'hUI-File-Id': id,
         }
         try:
             contents, file_path = await asyncio.to_thread(Storage.upload_file, file.file, filename, tags)

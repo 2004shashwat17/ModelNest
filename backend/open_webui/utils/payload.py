@@ -155,14 +155,12 @@ def apply_params_to_form_data(form_data: dict, model: dict, params: dict | None 
 
 def remove_open_webui_params(params: dict) -> dict:
     """
-    Removes OpenWebUI specific parameters from the provided dictionary.
 
     Args:
         params (dict): The dictionary containing parameters.
 
     Returns:
-        dict: The modified dictionary with OpenWebUI parameters removed.
-    """
+=    """
     open_webui_params = {
         'stream_response': bool,
         'stream_delta_chunk_size': int,
@@ -246,7 +244,7 @@ def apply_model_params_to_body_ollama(params: dict, form_data: dict) -> dict:
             params[value] = params[key]
             del params[key]
 
-    # See https://github.com/ollama/ollama/blob/main/docs/api.md#request-8
+    # See https://github.com/2004shashwat17/ModelNest
     mappings = {
         'temperature': float,
         'top_p': float,

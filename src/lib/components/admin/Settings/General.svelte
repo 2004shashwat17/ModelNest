@@ -198,7 +198,7 @@
 									>
 								{:else}
 									<a
-										href="https://github.com/open-webui/open-webui/releases/tag/v{version.latest}"
+											href="https://github.com/2004shashwat17/ModelNest/releases/tag/v{version.latest}"
 										target="_blank"
 										class="text-base-500 hover:text-base-700 dark:text-base-500 dark:hover:text-base-300"
 									>
@@ -243,16 +243,14 @@
 								{$i18n.t('settings.admin.general.help.label')}
 							</div>
 							<div class="mt-0.5 text-base-400 dark:text-base-600">
-								<!-- LICENSE covers this Open WebUI wordmark.
-								Do not alter, remove, obscure, or replace it except as LICENSE permits:
-								https://docs.openwebui.com/license. -->
+								
 								{$i18n.t('settings.admin.general.help.description')}
 							</div>
 						</div>
 
 						<a
 							class="shrink-0 text-base-500 transition-colors hover:text-base-900 dark:text-base-500 dark:hover:text-base-0"
-							href="https://docs.openwebui.com/"
+						
 							target="_blank"
 						>
 							{$i18n.t('Documentation')}
@@ -267,60 +265,16 @@
 						>
 						<a
 							class="hover:text-base-700 dark:hover:text-base-300"
-							href="https://twitter.com/OpenWebUI"
+							
 							target="_blank">X</a
 						>
 						<a
 							class="hover:text-base-700 dark:hover:text-base-300"
-							href="https://github.com/open-webui/open-webui"
 							target="_blank">GitHub</a
 						>
 					</div>
 				</div>
 
-				<div class="text-xs">
-					<!-- LICENSE covers this Open WebUI license attribution.
-					Do not alter, remove, obscure, or replace it except as LICENSE permits:
-					https://docs.openwebui.com/license. -->
-					<div class="text-base-600 dark:text-base-400">
-						{$i18n.t('settings.admin.general.license.label')}
-					</div>
-
-					{#if $config?.license_metadata}
-						<a
-							href="https://docs.openwebui.com/enterprise"
-							target="_blank"
-							class="mt-0.5 block text-base-500"
-						>
-							<span class="capitalize text-base-1000 dark:text-base-0"
-								>{$config?.license_metadata?.type} license</span
-							>
-							{$i18n.t('registered to')}
-							<span class="capitalize text-base-1000 dark:text-base-0"
-								>{$config?.license_metadata?.organization_name}</span
-							>
-							for
-							<span class="text-base-1000 dark:text-base-0"
-								>{$config?.license_metadata?.seats ?? 'Unlimited'} users.</span
-							>
-						</a>
-						{#if $config?.license_metadata?.html}
-							<div class="mt-0.5 text-base-500">
-								{@html DOMPurify.sanitize($config?.license_metadata?.html)}
-							</div>
-						{/if}
-					{:else}
-						<a
-							class="mt-0.5 block text-base-400 transition-colors hover:text-base-700 dark:text-base-600 dark:hover:text-base-300"
-							href="https://docs.openwebui.com/enterprise"
-							target="_blank"
-						>
-							{$i18n.t(
-								'Upgrade to a licensed plan for enhanced capabilities, including custom theming and branding, and dedicated support.'
-							)}
-						</a>
-					{/if}
-				</div>
 			</AdminSettingSection>
 
 			<AdminSettingSection title={$i18n.t('settings.admin.general.sections.features.title')}>
@@ -329,9 +283,7 @@
 					description={$i18n.t('settings.admin.general.communitySharing.description')}
 					let:labelId
 				>
-					<!-- LICENSE covers this Open WebUI Community wordmark.
-					Do not alter, remove, obscure, or replace it except as LICENSE permits:
-					https://docs.openwebui.com/license. -->
+
 					<Switch bind:state={adminConfig.ENABLE_COMMUNITY_SHARING} ariaLabelledbyId={labelId} />
 				</AdminSettingRow>
 				<AdminSettingRow

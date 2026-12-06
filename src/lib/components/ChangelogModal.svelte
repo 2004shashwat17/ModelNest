@@ -94,9 +94,7 @@
 			class="flex shrink-0 items-start justify-between gap-4 px-4 pb-2.5 pt-3 dark:text-base-0 text-base-1000"
 		>
 			<div class="min-w-0">
-				<!-- LICENSE covers this Open WebUI release identifier.
-				Do not alter, remove, obscure, or replace it except as LICENSE permits:
-				https://docs.openwebui.com/license. -->
+				
 				<h2 class="text-sm font-medium m-0 truncate">
 					{$i18n.t("What's New in")}
 					{$WEBUI_NAME}

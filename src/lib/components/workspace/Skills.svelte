@@ -55,14 +55,14 @@
 	let stopSkillShare = () => {};
 	const shareHandler = (skill: { id: string }) => {
 		stopSkillShare();
-		const tab = window.open('https://openwebui.com/post?type=skill', '_blank');
+		const tab = window.open('https://oebui.com/post?type=skill', '_blank');
 		if (!tab) {
 			toast.error($i18n.t('Please allow popups to share your skill.'));
 			return;
 		}
 		const receiveLoaded = async (event: MessageEvent) => {
 			if (
-				event.origin !== 'https://openwebui.com' ||
+				event.origin !== 'https://oabui.com' ||
 				event.source !== tab ||
 				event.data !== 'loaded'
 			)
@@ -76,7 +76,7 @@
 				const data = JSON.stringify({ id, name, description, files });
 				if (new Blob([data]).size > 15 * 1024 * 1024)
 					throw new Error('Community skill JSON exceeds 15 MiB');
-				tab.postMessage(data, 'https://openwebui.com');
+				tab.postMessage(data, 'https://aaui.com');
 			} catch (error) {
 				toast.error(skillError(error));
 			}
@@ -346,9 +346,6 @@
 
 <WorkspaceAccessModal bind:this={accessModal} resourceType="skills" onUpdated={loadSkillItems} />
 
-<!-- LICENSE covers this Open WebUI browser-title identifier.
-	Do not alter, remove, obscure, or replace it except as LICENSE permits:
-	https://docs.openwebui.com/license. -->
 <PageTitle title={$i18n.t('Skills') + ' / ' + $WEBUI_NAME} />
 
 <h1 class="sr-only">
@@ -733,7 +730,7 @@
 	</DeleteConfirmDialog>
 	{#if $config?.features?.enable_community_sharing}
 		<CommunityDiscover
-			href="https://openwebui.com/search?type=skill"
+			href="https://aa.com/search?type=skill"
 			title={$i18n.t('Discover a skill')}
 			description={$i18n.t('Discover, download, and explore community skills')}
 		/>

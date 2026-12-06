@@ -259,37 +259,11 @@
 	{/if}
 
 	<div class="absolute top-full left-0 right-0 h-fit">
-		{#if !$selectedFolder && !history.currentId && !$chatId && ($banners.length > 0 || ($config?.license_metadata?.type ?? null) === 'trial' || (($config?.license_metadata?.seats ?? null) !== null && $config?.user_count > $config?.license_metadata?.seats))}
+		{#if !$selectedFolder && !history.currentId && !$chatId && $banners.length > 0}
 			<div class=" w-full z-30">
 				<div
 					class=" flex flex-col gap-1 w-full max-h-28 overflow-y-auto overscroll-contain md:max-h-none md:overflow-visible"
 				>
-					{#if ($config?.license_metadata?.type ?? null) === 'trial'}
-						<Banner
-							className="px-[11px] rounded-lg"
-							banner={{
-								type: 'info',
-								title: $i18n.t('Trial License'),
-								content: $i18n.t(
-									'You are currently using a trial license. Please contact support to upgrade your license.'
-								)
-							}}
-						/>
-					{/if}
-
-					{#if ($config?.license_metadata?.seats ?? null) !== null && $config?.user_count > $config?.license_metadata?.seats}
-						<Banner
-							className="px-[11px] rounded-lg"
-							banner={{
-								type: 'error',
-								title: $i18n.t('License Error'),
-								content: $i18n.t(
-									'Exceeded the number of seats in your license. Please contact support to increase the number of seats.'
-								)
-							}}
-						/>
-					{/if}
-
 					{#each $banners.filter((b) => !closedBannerIds.includes(b.id) && !(b.dismissible && getDismissedBannerIds().includes(b.id))) as banner (banner.id)}
 						<Banner
 							className="px-[11px] rounded-lg"

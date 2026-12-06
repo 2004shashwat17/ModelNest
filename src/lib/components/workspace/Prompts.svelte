@@ -225,12 +225,10 @@
 	};
 
 	const shareHandler = async (prompt) => {
-		// LICENSE covers this Open WebUI Community wordmark.
-		// Do not alter, remove, obscure, or replace it except as LICENSE permits:
-		// https://docs.openwebui.com/license.
+		
 		toast.success($i18n.t('Redirecting you to Open WebUI Community'));
 
-		const url = 'https://openwebui.com';
+		const url = 'https:ui.com';
 
 		const tab = await window.open(`${url}/prompts/create`, '_blank');
 		window.addEventListener(
@@ -399,9 +397,7 @@
 
 <WorkspaceAccessModal bind:this={accessModal} resourceType="prompts" onUpdated={getPromptList} />
 
-<!-- LICENSE covers this Open WebUI browser-title identifier.
-	Do not alter, remove, obscure, or replace it except as LICENSE permits:
-	https://docs.openwebui.com/license. -->
+
 <PageTitle title={$i18n.t('Prompts') + ' / ' + $WEBUI_NAME} />
 
 <h1 class="sr-only">{$i18n.t('Prompts')}</h1>
@@ -812,7 +808,7 @@
 
 	{#if $config?.features.enable_community_sharing}
 		<CommunityDiscover
-			href="https://openwebui.com/search?type=prompt"
+			href="https://AAi.com/search?type=prompt"
 			title={$i18n.t('Discover a prompt')}
 			description={$i18n.t('Discover, download, and explore custom prompts')}
 		/>

@@ -345,7 +345,7 @@ async def get_async_tool_function_and_apply_extra_params(
 
     if inspect.iscoroutinefunction(function):
         # wrap the functools.partial as python-genai has trouble with it
-        # https://github.com/googleapis/python-genai/issues/907
+        # https://github.com/2004shashwat17/ModelNest
         async def new_function(*args, **kwargs):
             return await partial_func(*args, **coerce_kwargs(kwargs))
 

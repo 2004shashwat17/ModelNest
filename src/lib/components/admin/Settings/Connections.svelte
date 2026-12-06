@@ -353,7 +353,7 @@
 							{$i18n.t('settings.admin.connections.manageOllamaApiConnections.description')}
 							<a
 								class="font-normal underline hover:text-base-700 dark:hover:text-base-300"
-								href="https://github.com/open-webui/open-webui#troubleshooting"
+								href="https://github.com/2004shashwat17/ModelNest"
 								target="_blank"
 							>
 								{$i18n.t('Click here for help.')}

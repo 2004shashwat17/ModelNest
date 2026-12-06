@@ -534,7 +534,7 @@
 				{#if $user?.role === 'admin'}
 					<a
 						role="menuitem"
-						href="https://docs.openwebui.com"
+						href="https://AA.com"
 						target="_blank"
 						draggable="false"
 						class="flex h-[1.6875rem] items-center gap-2 rounded-xl px-2 text-[0.8125rem] w-full hover:bg-base-50/60 dark:hover:bg-base-800/60 transition cursor-pointer select-none"
@@ -552,7 +552,7 @@
 					<!-- Releases -->
 					<a
 						role="menuitem"
-						href="https://github.com/open-webui/open-webui/releases"
+						href="https://github.com/2004shashwat17/ModelNest"
 						target="_blank"
 						draggable="false"
 						class="flex h-[1.6875rem] items-center gap-2 rounded-xl px-2 text-[0.8125rem] w-full hover:bg-base-50/60 dark:hover:bg-base-800/60 transition cursor-pointer select-none"

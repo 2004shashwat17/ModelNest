@@ -3581,7 +3581,7 @@
 								: (deprecated('10.7.0', 'highlight(lang, code, ...args) has been deprecated.'),
 									deprecated(
 										'10.7.0',
-										'Please use highlight(code, options) instead.\nhttps://github.com/highlightjs/highlight.js/issues/2277'
+										'Please use highlight(code, options) instead.\nhttps://github.com/2004shashwat17/ModelNest'
 									),
 									(_ = s),
 									(u = o));
@@ -3926,7 +3926,7 @@
 										deprecated('10.2.0', 'fixMarkup will be removed entirely in v11.0'),
 										deprecated(
 											'10.2.0',
-											'Please see https://github.com/highlightjs/highlight.js/issues/2534'
+											'Please see https://github.com/2004shashwat17/ModelNest'
 										),
 										(function fixMarkup(s) {
 											return j.tabReplace || j.useBR
@@ -3956,7 +3956,7 @@
 										(deprecated('10.3.0', "'useBR' will be removed entirely in v11.0"),
 										deprecated(
 											'10.3.0',
-											'Please see https://github.com/highlightjs/highlight.js/issues/2559'
+											'Please see https://github.com/2004shashwat17/ModelNest'
 										)),
 										(j = _e(j, s)));
 								},
@@ -4000,7 +4000,7 @@
 									(deprecated('10.4.0', 'requireLanguage will be removed entirely in v11.'),
 										deprecated(
 											'10.4.0',
-											'Please see https://github.com/highlightjs/highlight.js/pull/2844'
+											'Please see https://github.com/2004shashwat17/ModelNest'
 										));
 									const o = getLanguage(s);
 									if (o) return o;

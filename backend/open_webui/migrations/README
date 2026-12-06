@@ -1,4 +1,4 @@
 Generic single-database configuration.
 
-Create new migrations with
+Create new ModelNest database migrations with
 DATABASE_URL=<replace with actual url> alembic revision --autogenerate -m "a description"

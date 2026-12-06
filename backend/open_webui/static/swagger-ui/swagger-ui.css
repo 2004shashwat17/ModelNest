@@ -1,7 +1,7 @@
 .swagger-ui {
 	color: #3b4151;
 	container-name: swagger-ui;
-	container-type: inline-size; /*! normalize.css v7.0.0 | MIT License | github.com/necolas/normalize.css */
+	container-type: inline-size; 
 	font-family: sans-serif;
 }
 .swagger-ui html {

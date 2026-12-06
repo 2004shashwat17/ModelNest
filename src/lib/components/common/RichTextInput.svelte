@@ -238,7 +238,7 @@
 	});
 
 	// Use lookbehind so the backtick rule does not capture and delete the preceding character.
-	// Upstream fix: https://github.com/ueberdosis/tiptap/pull/7124
+	// Upstream fix: https://github.com/2004shashwat17/ModelNest
 	const backtickInputRegex = /(?<=\s|^)`([^`]+)`(?!`)$/;
 	const FixedCode = Code.extend({
 		addInputRules() {

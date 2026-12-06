@@ -3215,13 +3215,7 @@
 							</div>
 						</div>
 
-						{#if $config?.license_metadata?.input_footer}
-							<div class=" text-xs text-base-500 text-center line-clamp-1 marked">
-								{@html DOMPurify.sanitize(marked($config?.license_metadata?.input_footer))}
-							</div>
-						{:else}
 							<div class="mb-0.5" />
-						{/if}
 					</form>
 				</div>
 			</div>

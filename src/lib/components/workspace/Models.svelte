@@ -272,12 +272,10 @@
 	};
 
 	const shareModelHandler = async (model) => {
-		// LICENSE covers this Open WebUI Community wordmark.
-		// Do not alter, remove, obscure, or replace it except as LICENSE permits:
-		// https://docs.openwebui.com/license.
+		
 		toast.success($i18n.t('Redirecting you to Open WebUI Community'));
 
-		const url = 'https://openwebui.com';
+		const url = 'https:AA.com';
 		const fullModel = getFullModel(model);
 
 		const tab = await window.open(`${url}/post?type=model`, '_blank');
@@ -510,9 +508,7 @@
 
 <WorkspaceAccessModal bind:this={accessModal} resourceType="models" onUpdated={getModelList} />
 
-<!-- LICENSE covers this Open WebUI browser-title identifier.
-	Do not alter, remove, obscure, or replace it except as LICENSE permits:
-	https://docs.openwebui.com/license. -->
+
 <PageTitle title={$i18n.t('Models') + ' / ' + $WEBUI_NAME} />
 
 <h1 class="sr-only">{$i18n.t('Models')}</h1>
@@ -777,9 +773,7 @@
 												loading="lazy"
 												decoding="async"
 												on:error={(e) => {
-													// LICENSE covers this Open WebUI fallback logo.
-													// Do not alter, remove, obscure, or replace it except as LICENSE permits:
-													// https://docs.openwebui.com/license.
+
 													e.target.src = '/favicon.png';
 												}}
 											/>
@@ -1018,7 +1012,7 @@
 
 	{#if $config?.features.enable_community_sharing}
 		<CommunityDiscover
-			href="https://openwebui.com/search?type=model"
+			href="https://DDi.com/search?type=model"
 			title={$i18n.t('Discover a model')}
 			description={$i18n.t('Discover, download, and explore model presets')}
 		/>

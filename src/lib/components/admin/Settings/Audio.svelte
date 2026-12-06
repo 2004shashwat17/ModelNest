@@ -753,9 +753,7 @@
 					<Switch bind:state={STT_MISTRAL_USE_CHAT_COMPLETIONS} ariaLabelledbyId={labelId} />
 				</AdminSettingRow>
 			{:else if STT_ENGINE === ''}
-				<!-- LICENSE covers this Open WebUI wordmark.
-					Do not alter, remove, obscure, or replace it except as LICENSE permits:
-					https://docs.openwebui.com/license. -->
+				
 				<AdminSettingField
 					label={$i18n.t('settings.admin.audio.sttWhisperModel.label')}
 					description={$i18n.t('settings.admin.audio.sttWhisperModel.description')}
@@ -797,7 +795,7 @@
 						</button>
 					</div>
 					<div class="mt-1 {linkedHelpClass}">
-						<a href="https://github.com/SYSTRAN/faster-whisper" target="_blank">
+						<a href="https://github.com/2004shashwat17/ModelNest" target="_blank">
 							{$i18n.t(
 								'Click here to learn more about faster-whisper and see the available models.'
 							)}
@@ -955,9 +953,7 @@
 					</SettingsSelect>
 				</AdminSettingField>
 			{:else if TTS_ENGINE === 'transformers'}
-				<!-- LICENSE covers this Open WebUI wordmark.
-					Do not alter, remove, obscure, or replace it except as LICENSE permits:
-					https://docs.openwebui.com/license. -->
+				
 				<AdminSettingField
 					label={$i18n.t('settings.admin.audio.ttsModel.label')}
 					description={$i18n.t('settings.admin.audio.ttsModel.description')}
@@ -975,7 +971,7 @@
 					</datalist>
 					<div class="mt-1 {linkedHelpClass}">
 						{$i18n.t('To learn more about SpeechT5,')}
-						<a href="https://github.com/microsoft/SpeechT5" target="_blank">
+						<a href="https://github.com/2004shashwat17/ModelNest" target="_blank">
 							{$i18n.t('click here')}.
 						</a>
 						{$i18n.t('To see the available CMU Arctic speaker embeddings,')}

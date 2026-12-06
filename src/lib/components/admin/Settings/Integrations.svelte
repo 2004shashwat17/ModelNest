@@ -329,7 +329,7 @@
 								<Tooltip content={$i18n.t('Learn more about Open Terminal')}>
 									<a
 										class="text-base-400 transition-colors hover:text-base-700 dark:text-base-600 dark:hover:text-base-300"
-										href="https://github.com/open-webui/open-terminal"
+										href="https://github.com/2004shashwat17/ModelNest"
 										target="_blank"
 										rel="noopener noreferrer"
 										aria-label={$i18n.t('Learn more about Open Terminal')}>↗</a

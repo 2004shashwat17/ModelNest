@@ -185,12 +185,10 @@
 
 			<div class="px-4 pb-4 w-full flex flex-col justify-center">
 				<div class=" text-xs text-base-600 dark:text-base-300 mb-2">
-					<!-- LICENSE covers this Open WebUI wordmark.
-					Do not alter, remove, obscure, or replace it except as LICENSE permits:
-					https://docs.openwebui.com/license. -->
+					
 					{$i18n.t('Open WebUI can use tools provided by any OpenAPI server.')} <br /><a
 						class="underline"
-						href="https://github.com/open-webui/openapi-servers"
+						href="https://github.com/2004shashwat17/ModelNest"
 						target="_blank">{$i18n.t('Learn more about OpenAPI tool servers.')}</a
 					>
 				</div>

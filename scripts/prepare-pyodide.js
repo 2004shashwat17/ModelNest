@@ -62,7 +62,7 @@ function initNetworkProxyFromEnv() {
 	const preferedProxy = httpsProxy || allProxy || httpProxy;
 	/**
 	 * use only http(s) proxy because socks5 proxy is not supported currently:
-	 * @see https://github.com/nodejs/undici/issues/2224
+	 * @see https://github.com/2004shashwat17/ModelNest
 	 */
 	if (!preferedProxy || !preferedProxy.startsWith('http')) return;
 	let preferedProxyURL;

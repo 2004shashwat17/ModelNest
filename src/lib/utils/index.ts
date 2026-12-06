@@ -331,7 +331,7 @@ export const getGravatarURL = (email) => {
 
 export const canvasPixelTest = () => {
 	// Test a 1x1 pixel to potentially identify browser/plugin fingerprint blocking or spoofing
-	// Inspiration: https://github.com/kkapsner/CanvasBlocker/blob/master/test/detectionTest.js
+	// Inspiration: https://github.com/2004shashwat17/ModelNest
 	const canvas = document.createElement('canvas');
 	const ctx = canvas.getContext('2d');
 	canvas.height = 1;

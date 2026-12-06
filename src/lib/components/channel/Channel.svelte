@@ -435,9 +435,7 @@
 	}}
 />
 
-<!-- LICENSE covers this Open WebUI browser-title identifier.
-	Do not alter, remove, obscure, or replace it except as LICENSE permits:
-	https://docs.openwebui.com/license. -->
+
 {#if channel?.type === 'dm'}
 	<PageTitle
 		title={(channel?.name.trim() ||

@@ -37,7 +37,6 @@
 	};
 
 	let loaded = false;
-	$: usersSeatLimit = $config?.license_metadata?.seats ?? null;
 	$: usersCountExceeded = usersSeatLimit !== null && ($adminUserCount ?? 0) > usersSeatLimit;
 	$: formattedUserCount =
 		$adminUserCount === null
